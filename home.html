@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PolicyXAI - Login / Signup</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="auth-wrapper">
+    <!-- LEFT CARD -->
+    <div class="auth-card">
+      <div class="brand">
+        <img src="https://cdn-icons-png.flaticon.com/512/2910/2910768.png" alt="logo">
+        <div>
+          <h2>PolicyXAI</h2>
+          <p>Insurance, simplified by AI + blockchain</p>
+        </div>
+      </div>
+
+      <!-- Tabs -->
+      <div class="tabs">
+        <button id="loginTab" class="tab active">Login</button>
+        <button id="signupTab" class="tab">Signup</button>
+      </div>
+
+      <!-- LOGIN FORM -->
+      <form id="loginForm" class="form active">
+        <div class="field">
+          <span class="icon">📧</span>
+          <input type="email" placeholder="you@company.com" required>
+        </div>
+        <div class="field">
+          <span class="icon">🔒</span>
+          <input type="password" placeholder="Password" required>
+        </div>
+
+        <div class="options">
+          <label><input type="checkbox"> Remember me</label>
+          <a href="#" class="forgot">Forgot password?</a>
+        </div>
+
+        <button class="btn">Login</button>
+
+        <p class="switch">New here? <a href="#">Create an account</a></p>
+      </form>
+
+      <!-- SIGNUP FORM -->
+      <form id="signupForm" class="form">
+        <div class="field"><span class="icon">👤</span><input type="text" placeholder="Full Name" required></div>
+        <div class="field"><span class="icon">📧</span><input type="email" placeholder="you@company.com" required></div>
+        <div class="field"><span class="icon">🔒</span><input type="password" placeholder="Password" required></div>
+        <div class="field"><span class="icon">🎂</span><input type="number" placeholder="Age" required></div>
+        <div class="field"><span class="icon">❤️</span><input type="text" placeholder="Health Status" required></div>
+        <div class="field"><span class="icon">🏙️</span><input type="text" placeholder="City" required></div>
+
+        <button class="btn">Signup</button>
+      </form>
+
+      <!-- Footer tags -->
+      <div class="tags">
+        <span>🔒 Bank-grade security</span>
+        <span>🤖 AI personalised</span>
+      </div>
+    </div>
+
+    <!-- RIGHT INFO PANEL -->
+    <div class="info-panel">
+      <h2>Secure by Design</h2>
+      <p>Your data is encrypted end-to-end and anchored on a tamper-evident ledger.</p>
+
+      <div class="diagram">
+        <div class="node"></div>
+        <div class="node"></div>
+        <div class="node"></div>
+        <div class="node"></div>
+      </div>
+
+      <div class="features">
+        <div class="feature">
+          <h4>Encrypted Vault</h4>
+          <p>AES-256 at rest, TLS in transit</p>
+        </div>
+        <div class="feature">
+          <h4>On-chain Audit</h4>
+          <p>Immutable claim history</p>
+        </div>
+        <div class="feature">
+          <h4>Smart Quotes</h4>
+          <p>AI-driven personalisation</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

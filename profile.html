@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Insurance Profile</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #0a1f33, #05212c);
+      color: #d7e2ec;
+    }
+
+    .container {
+      max-width: 1100px;
+      margin: 40px auto;
+      padding: 20px;
+    }
+
+    .header {
+      display: flex;
+      align-items: center;
+      margin-bottom: 30px;
+      justify-content: space-between;
+    }
+
+    .profile {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+    }
+
+    .profile img {
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      background: #0f2e44;
+    }
+
+    .profile-info {
+      line-height: 1.4;
+    }
+
+    .profile-info h2 {
+      margin: 0;
+      font-size: 22px;
+      font-weight: 600;
+    }
+
+    .btns {
+      display: flex;
+      gap: 10px;
+    }
+
+    button {
+      background: #0d324a;
+      border: none;
+      padding: 8px 15px;
+      border-radius: 8px;
+      color: #fff;
+      cursor: pointer;
+      font-size: 14px;
+    }
+
+    button:hover {
+      background: #1a4d6d;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      gap: 20px;
+    }
+
+    .card {
+      background: #0f2e44;
+      padding: 20px;
+      border-radius: 12px;
+      margin-bottom: 20px;
+    }
+
+    .card h3 {
+      margin-bottom: 15px;
+      font-size: 16px;
+      font-weight: 600;
+      border-bottom: 1px solid #23445d;
+      padding-bottom: 8px;
+    }
+
+    input, .save-btn {
+      width: 100%;
+      background: #0a1f33;
+      border: 1px solid #23445d;
+      border-radius: 8px;
+      padding: 10px;
+      margin: 5px 0 15px;
+      color: #d7e2ec;
+    }
+
+    .save-btn {
+      background: #1ba39c;
+      border: none;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .linked-accounts, .policy-history {
+      display: flex;
+      gap: 15px;
+      flex-wrap: wrap;
+    }
+
+    .linked-box {
+      background: #0a1f33;
+      padding: 12px;
+      border-radius: 8px;
+      flex: 1;
+      min-width: 120px;
+      text-align: center;
+    }
+
+    .download-btn {
+      background: #1a4d6d;
+      padding: 6px 10px;
+      border-radius: 6px;
+      font-size: 12px;
+      margin-top: 8px;
+      display: inline-block;
+    }
+
+    .switch {
+      position: relative;
+      display: inline-block;
+      width: 40px;
+      height: 20px;
+    }
+
+    .switch input {
+      display: none;
+    }
+
+    .slider {
+      position: absolute;
+      cursor: pointer;
+      top: 0; left: 0;
+      right: 0; bottom: 0;
+      background-color: #555;
+      transition: .4s;
+      border-radius: 20px;
+    }
+
+    .slider:before {
+      position: absolute;
+      content: "";
+      height: 14px; width: 14px;
+      left: 3px; bottom: 3px;
+      background-color: white;
+      transition: .4s;
+      border-radius: 50%;
+    }
+
+    input:checked + .slider {
+      background-color: #1ba39c;
+    }
+
+    input:checked + .slider:before {
+      transform: translateX(20px);
+    }
+
+  </style>
+</head>
+<body>
+  <div class="container">
+
+    <!-- Header -->
+    <div class="header">
+      <div class="profile">
+        <img src="" alt="profile">
+        <div class="profile-info">
+          <h2>Ashmita Rai</h2>
+          <p>Member since 2021 - Verified</p>
+        </div>
+      </div>
+      <div class="btns">
+        <button>Edit Profile</button>
+        <button>Account Settings</button>
+      </div>
+    </div>
+
+    <!-- Grid Layout -->
+    <div class="grid">
+
+      <!-- Left Column -->
+      <div>
+        <div class="card">
+          <h3>Personal Information</h3>
+          <input type="text" value="Ashmita Rai">
+          <input type="email" value="ashmita@example.com">
+          <input type="tel" value="+91 98765 43210">
+          <input type="text" value="06/12/1994">
+          <button class="save-btn">Save changes</button>
+        </div>
+
+        <div class="card">
+          <h3>Linked Accounts</h3>
+          <div class="linked-accounts">
+            <div class="linked-box">Bank - HDFC<br><button>Disconnect</button></div>
+            <div class="linked-box">Fitbit<br><button>Disconnect</button></div>
+            <div class="linked-box">Google Fit<br><button>Connect</button></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>Policy History</h3>
+          <div class="policy-history">
+            <div class="linked-box">
+              Comprehensive Health - Family<br>
+              Policy ID: P-1001<br>
+              Issued: 2024-12-26<br>
+              <div class="download-btn">Download</div>
+            </div>
+            <div class="linked-box">
+              Term Life - 20Y<br>
+              Policy ID: P-1002<br>
+              Issued: 2023-07-11<br>
+              <div class="download-btn">Download</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Column -->
+      <div>
+        <div class="card">
+          <h3>Security</h3>
+          <p>Two-factor authentication 
+            <label class="switch">
+              <input type="checkbox" checked>
+              <span class="slider"></span>
+            </label>
+          </p>
+          <p>Biometric unlock 
+            <label class="switch">
+              <input type="checkbox">
+              <span class="slider"></span>
+            </label>
+          </p>
+          <button>Reset Password</button>
+        </div>
+
+        <div class="card">
+          <h3>Linked Payment Methods</h3>
+          <p>HDFC Bank - **4321 <button>Manage</button></p>
+          <p>UPI - ash_r@upi <button>Disconnect</button></p>
+        </div>
+
+        <div class="card">
+          <h3>Activity</h3>
+          <p>Logged in from Chrome - 2 hrs <button>View</button></p>
+          <p>Password changed - 12 Jul <button>Details</button></p>
+          <p>KYC verified - 22 Jun <button>Receipt</button></p>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

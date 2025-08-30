@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Notification Center</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: "Segoe UI", sans-serif;
+      background: linear-gradient(180deg, #043347, #022733);
+      color: #d9e6ec;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 30px auto;
+      padding: 20px;
+    }
+
+    /* Header */
+    .header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 20px;
+    }
+
+    .header-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .avatar {
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      background: #06607a;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+      color: #fff;
+    }
+
+    .header-left h2 {
+      margin: 0;
+      font-size: 20px;
+    }
+
+    .tabs {
+      display: flex;
+      gap: 8px;
+      margin: 15px 0;
+    }
+
+    .tab {
+      background: #0a3d4f;
+      padding: 8px 15px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 14px;
+    }
+
+    .tab.active {
+      background: #0e5c74;
+    }
+
+    /* Top bar */
+    .top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 20px;
+    }
+
+    .search-box {
+      background: #0a3d4f;
+      padding: 8px 15px;
+      border-radius: 8px;
+      color: #ccc;
+      flex: 1;
+      margin: 0 15px;
+    }
+
+    .btn {
+      background: #0a3d4f;
+      padding: 8px 15px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    /* Layout */
+    .grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      gap: 20px;
+    }
+
+    /* Notifications */
+    .notif-card {
+      background: #0a3d4f;
+      border-radius: 12px;
+      padding: 15px;
+      margin-bottom: 15px;
+    }
+
+    .notif-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .notif-title {
+      font-weight: bold;
+    }
+
+    .notif-meta {
+      display: flex;
+      gap: 6px;
+      margin-top: 8px;
+    }
+
+    .badge {
+      font-size: 12px;
+      background: #04495c;
+      padding: 2px 8px;
+      border-radius: 6px;
+    }
+
+    /* Right sidebar */
+    .card {
+      background: #0a3d4f;
+      border-radius: 12px;
+      padding: 15px;
+      margin-bottom: 20px;
+    }
+
+    .card h3 {
+      font-size: 16px;
+      margin-bottom: 10px;
+    }
+
+    .actions {
+      display: grid;
+      gap: 10px;
+    }
+
+    .action-btn {
+      background: #0e5c74;
+      padding: 10px;
+      text-align: center;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    .timeline-item {
+      margin-bottom: 12px;
+    }
+
+    .prefs label {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    input[type="checkbox"] {
+      transform: scale(1.2);
+    }
+
+    /* Footer */
+    .footer {
+      text-align: center;
+      font-size: 13px;
+      margin-top: 25px;
+      color: #9abac8;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+
+    <!-- Header -->
+    <div class="header">
+      <div class="header-left">
+        <div class="avatar">A</div>
+        <div>
+          <h2>Notifications</h2>
+          <p>Center — stay on top of renewals, claims & rewards</p>
+        </div>
+      </div>
+      <div class="header-right">
+        <span class="btn">🔔 2 unread</span>
+      </div>
+    </div>
+
+    <!-- Tabs -->
+    <div class="tabs">
+      <div class="tab active">All</div>
+      <div class="tab">Renewal</div>
+      <div class="tab">Claim</div>
+      <div class="tab">Rewards</div>
+      <div class="tab">Alert</div>
+    </div>
+
+    <!-- Top bar -->
+    <div class="top-bar">
+      <span class="search-box">Search notifications</span>
+      <span class="btn">Filter</span>
+      <span class="btn">Mark all read</span>
+    </div>
+
+    <!-- Layout -->
+    <div class="grid">
+
+      <!-- Left side (Notifications) -->
+      <div>
+        <div class="notif-card">
+          <div class="notif-header">
+            <div class="notif-title">Policy ABC-123 is due for renewal</div>
+            <span>2 days</span>
+          </div>
+          <p>Your motor insurance is up for renewal on Sep 5, 2025. Get a 10% loyalty discount if renewed within 7 days.</p>
+          <div class="notif-meta">
+            <span class="badge">Renewal</span>
+            <span class="badge">Unread</span>
+          </div>
+        </div>
+
+        <div class="notif-card">
+          <div class="notif-header">
+            <div class="notif-title">Claim #CL-987 under review</div>
+            <span>1 hour</span>
+          </div>
+          <p>We have received additional docs and are verifying them. You will be notified when the status changes.</p>
+          <div class="notif-meta">
+            <span class="badge">Claim</span>
+            <span class="badge">Unread</span>
+          </div>
+        </div>
+
+        <div class="notif-card">
+          <div class="notif-header">
+            <div class="notif-title">You earned 150 reward points</div>
+            <span>Yesterday</span>
+          </div>
+          <p>Congrats — 150 points credited for completing the 10k steps challenge.</p>
+          <div class="notif-meta">
+            <span class="badge">Rewards</span>
+          </div>
+        </div>
+
+        <div class="notif-card">
+          <div class="notif-header">
+            <div class="notif-title">New message from support</div>
+            <span>3 days</span>
+          </div>
+          <p>A member of our support team replied to your ticket #4521.</p>
+          <div class="notif-meta">
+            <span class="badge">Alert</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right side -->
+      <div>
+        <div class="card">
+          <h3>Quick actions</h3>
+          <div class="actions">
+            <div class="action-btn">View policies</div>
+            <div class="action-btn">Open claims</div>
+            <div class="action-btn">Redeem points</div>
+            <div class="action-btn">Contact support</div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>Timeline</h3>
+          <div class="timeline-item">Renewal reminder sent<br><small>Aug 27, 2025 — 10:02 AM</small></div>
+          <div class="timeline-item">Claim verification<br><small>Aug 25, 2025 — 03:14 PM</small></div>
+          <div class="timeline-item">Reward points credited<br><small>Aug 22, 2025 — 08:30 AM</small></div>
+        </div>
+
+        <div class="card">
+          <h3>Preferences</h3>
+          <div class="prefs">
+            <label><input type="checkbox" checked> Push notifications</label>
+            <label><input type="checkbox" checked> Email updates</label>
+            <label><input type="checkbox"> SMS alerts</label>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <div class="footer">
+      Made with care • Neon fintech theme
+    </div>
+  </div>
+
+</body>
+</html>

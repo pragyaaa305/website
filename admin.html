@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Azur Insurance • Admin Portal</title>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg: #0d1726;
+      --muted:#8aa1b2;
+      --text:#e9f0f7;
+      --brand:#2ce5f6;
+      --brand-2:#7866ff;
+      --ok:#20c997;
+      --warn:#f1c40f;
+      --shadow: 0 10px 30px rgba(0,0,0,.35);
+      --radius: 16px;
+      --border: rgba(255,255,255,.06);
+      --soft: rgba(255,255,255,.02);
+      --panel: rgba(18,38,63,.8);
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{margin:0; font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto, Helvetica, Arial; background:var(--bg); color:var(--text)}
+    .app{display:grid; grid-template-columns:260px 1fr; min-height:100vh}
+
+    /* Sidebar */
+    .sidebar{position:sticky; top:0; height:100vh; padding:20px; background:#0f1d2f; border-right:1px solid var(--border)}
+    .brand{display:flex; align-items:center; gap:12px; padding:10px 12px; border-radius:12px}
+    .brand .logo{ width:40px; height:40px; border-radius:12px; display:grid; place-items:center; background:linear-gradient(135deg, var(--brand), #00bcd4); box-shadow: 0 0 0 4px rgba(44,229,246,.08)}
+    .brand h1{font-size:16px; margin:0}
+    .brand small{display:block; color:var(--muted)}
+    .nav{margin-top:22px; display:flex; flex-direction:column; gap:6px}
+    .nav a{display:flex; align-items:center; gap:12px; color:#cfe3f7; text-decoration:none; padding:12px 14px; border-radius:12px; transition:.15s}
+    .nav a:hover{background: rgba(255,255,255,.04)}
+    .nav a.active{background: rgba(44,229,246,.12); border:1px solid rgba(44,229,246,.25)}
+    .spacer{flex:1}
+    .btn{width:100%; padding:12px 14px; border-radius:14px; border:1px solid var(--border); background:var(--soft); color:var(--text); font-weight:600; cursor:pointer}
+    .btn:hover{transform:translateY(-1px)}
+
+    /* Main */
+    .main{padding:26px 20px}
+    .topbar{display:flex; flex-wrap:wrap; align-items:end; justify-content:space-between; gap:14px}
+    .title h2{margin:0; font-size:28px}
+    .title p{margin:4px 0 0; color:var(--muted)}
+    .stats{display:flex; gap:16px; flex-wrap:wrap}
+    .stat{min-width:150px; background: var(--soft); border:1px solid var(--border); border-radius:16px; padding:12px; box-shadow:var(--shadow); flex:1}
+    .stat .label{color:var(--muted); font-size:12px}
+    .stat .value{font-size:20px; font-weight:700; margin-top:6px}
+
+    .grid{display:grid; grid-template-columns:1.7fr 1fr; gap:18px; margin-top:22px}
+    .card{background:var(--panel); border:1px solid var(--border); border-radius:var(--radius); padding:18px; box-shadow:var(--shadow)}
+    .card h3{margin:0 0 12px; font-size:16px; font-weight:600; color:#dcefff}
+    .subtle{color:var(--muted); font-size:12px}
+
+    .card-row{display:grid; grid-template-columns:1.4fr 1fr; gap:18px; margin-top:18px}
+
+    /* Table */
+    table{width:100%; border-collapse:collapse}
+    th, td{padding:12px 10px; text-align:left; border-bottom:1px solid var(--border)}
+    th{color:#b9cbe0; font-weight:600; font-size:12px; letter-spacing:.3px; text-transform:uppercase}
+    td{color:#e6f2ff; font-size:14px}
+    .pill{display:inline-flex; align-items:center; padding:6px 10px; border-radius:999px; font-size:12px; font-weight:700}
+    .pill.approved{background:rgba(32,201,151,.15); color:#8af5d7; border:1px solid rgba(32,201,151,.4)}
+    .pill.review{background:rgba(241,196,15,.12); color:#ffe17a; border:1px solid rgba(241,196,15,.32)}
+    .pill.verify{background:rgba(120,102,255,.14); color:#cfc7ff; border:1px solid rgba(120,102,255,.35)}
+
+    .logs{display:flex; flex-direction:column; gap:14px}
+    .log{padding:12px; border-radius:12px; background:var(--soft); border:1px solid var(--border)}
+    .log time{display:block; color:var(--muted); font-size:12px; margin-bottom:6px}
+    .log .t{display:flex; justify-content:space-between; align-items:center}
+
+    .actions{display:flex; gap:10px; margin-top:14px; flex-wrap:wrap}
+    .cta{background: linear-gradient(135deg, rgba(44,229,246,.18), rgba(120,102,255,.18)); border:1px solid rgba(44,229,246,.4)}
+
+    /* Responsive */
+    @media (max-width: 1100px){
+      .app{grid-template-columns: 200px 1fr}
+    }
+    @media (max-width: 920px){
+      .app{grid-template-columns: 1fr}
+      .sidebar{position:relative; height:auto; display:flex; flex-direction:row; align-items:center; gap:10px}
+      .nav{flex-direction:row; margin:0; flex-wrap:wrap}
+      .nav a span{display:none}
+      .main{padding:16px}
+      .grid{grid-template-columns:1fr}
+      .card-row{grid-template-columns:1fr}
+    }
+    @media (max-width: 600px){
+      .topbar{flex-direction:column; align-items:flex-start}
+      .stats{flex-direction:column; gap:10px; width:100%}
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="logo">🏦</div>
+        <div>
+          <h1>Azur Insurance</h1>
+          <small>Admin / Partner Portal</small>
+        </div>
+      </div>
+
+      <nav class="nav">
+        <a class="active" href="#"><span>📋</span><span>Policies</span></a>
+        <a href="#"><span>🧾</span><span>Claims</span></a>
+        <a href="#"><span>📈</span><span>Analytics</span></a>
+        <a href="#"><span>🛡️</span><span>Fraud Detection</span></a>
+      </nav>
+
+      <div class="spacer"></div>
+
+      <button class="btn cta">⬆️ Upload Policy</button>
+      <div style="height:10px"></div>
+      <button class="btn">⚙️ Settings</button>
+    </aside>
+
+    <!-- Main -->
+    <main class="main">
+      <div class="topbar">
+        <div class="title">
+          <h2>Dashboard</h2>
+          <p>Overview of policies, claims, and fraud alerts</p>
+        </div>
+        <div class="stats">
+          <div class="stat">
+            <div class="label">Active Policies</div>
+            <div class="value" id="activePolicies">12,430</div>
+          </div>
+          <div class="stat">
+            <div class="label">Open Claims</div>
+            <div class="value" id="openClaims">318</div>
+          </div>
+        </div>
+      </div>
+
+      <section class="grid">
+        <!-- Claim Trends -->
+        <div class="card">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px">
+            <h3>Claim Trends</h3>
+            <span class="subtle">Last 8 months</span>
+          </div>
+          <canvas id="lineChart" style="width:100%; height:220px"></canvas>
+          <div style="display:flex; gap:24px; margin-top:10px; color:#b8d0e6; font-size:13px">
+            <span>New Claims <strong style="color:#e9f6ff">128</strong></span>
+            <span>Avg. Processing <strong style="color:#e9f6ff">4.2 days</strong></span>
+            <span>Fraud Flags <strong style="color:#e9f6ff">27</strong></span>
+          </div>
+        </div>
+
+        <!-- Fraud Alerts -->
+        <div class="card">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px">
+            <h3>Fraud Alerts</h3>
+            <span class="subtle">Real-time</span>
+          </div>
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px; align-items:center">
+            <canvas id="donutChart" style="width:100%; max-height:200px"></canvas>
+            <div>
+              <div style="display:flex; justify-content:space-between; margin:8px 0"><span>High risk – automated</span><strong>45</strong></div>
+              <div style="display:flex; justify-content:space-between; margin:8px 0"><span>Manual review</span><strong>25</strong></div>
+              <div style="display:flex; justify-content:space-between; margin:8px 0"><span>False positives</span><strong>30</strong></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="card-row">
+        <!-- Recent Claims -->
+        <div class="card">
+          <div style="display:flex; justify-content:space-between; align-items:center">
+            <h3>Recent Claims</h3>
+            <span class="subtle" id="updatedAgo">Updated 2h ago</span>
+          </div>
+          <div style="overflow:auto; margin-top:6px">
+            <table>
+              <thead>
+                <tr>
+                  <th>Claim ID</th>
+                  <th>User</th>
+                  <th>Policy</th>
+                  <th>Status</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>CLM-10234</td>
+                  <td>Ravi K.</td>
+                  <td>Health Plus</td>
+                  <td><span class="pill review">Under Review</span></td>
+                  <td><button class="btn" style="padding:6px 10px">View</button></td>
+                </tr>
+                <tr>
+                  <td>CLM-10220</td>
+                  <td>Anita S.</td>
+                  <td>DriveSafe</td>
+                  <td><span class="pill verify">Verification</span></td>
+                  <td><button class="btn" style="padding:6px 10px">View</button></td>
+                </tr>
+                <tr>
+                  <td>CLM-10198</td>
+                  <td>Mohit G.</td>
+                  <td>HomeSecure</td>
+                  <td><span class="pill approved">Approved</span></td>
+                  <td><button class="btn" style="padding:6px 10px">View</button></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="actions">
+            <button class="btn">Export CSV</button>
+            <button class="btn cta">Run Fraud Scan</button>
+          </div>
+        </div>
+
+        <!-- Blockchain Logs -->
+        <div class="card">
+          <div style="display:flex; justify-content:space-between; align-items:center">
+            <h3>Blockchain Logs</h3>
+            <span class="subtle">Immutable audit</span>
+          </div>
+          <div class="logs">
+            <div class="log">
+              <time>2025‑08‑28 09:12</time>
+              <div class="t">
+                <strong>Policy Issued</strong>
+                <span class="subtle">ID: 0xA1B2…9F</span>
+              </div>
+            </div>
+            <div class="log">
+              <time>2025‑08‑27 15:40</time>
+              <div class="t">
+                <strong>Claim Verified</strong>
+                <span class="subtle">ID: 0xC304…2A</span>
+              </div>
+            </div>
+            <div class="log">
+              <time>2025‑08‑26 11:22</time>
+              <div class="t">
+                <strong>Fraud Flagged</strong>
+                <span class="subtle">ID: 0x8F65…7B</span>
+              </div>
+            </div>
+          </div>
+          <div class="actions">
+            <button class="btn cta">☁️ Sync to Chain</button>
+          </div>
+        </div>
+      </section>
+
+      <div style="display:flex; justify-content:flex-end; margin-top:8px; color:#b8cbe0; font-size:13px">
+        <span>Need custom reports? <a href="#" style="color:var(--brand)">Generate</a></span>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    // -------- Canvas helpers (no libraries) --------
+    function setupCanvas(canvas){
+      const dpr = Math.max(1, window.devicePixelRatio || 1);
+      const rect = canvas.getBoundingClientRect();
+      canvas.width = Math.floor(rect.width * dpr);
+      canvas.height = Math.floor(rect.height * dpr);
+      const ctx = canvas.getContext('2d');
+      ctx.setTransform(dpr,0,0,dpr,0,0); // draw in CSS pixels
+      return ctx;
+    }
+
+    function drawLineChart(canvas, labels, data){
+      const ctx = setupCanvas(canvas);
+      const w = canvas.clientWidth, h = canvas.clientHeight;
+      ctx.clearRect(0,0,w,h);
+
+      const pad = {l:36, r:12, t:10, b:26};
+      const gx1 = pad.l, gx2 = w - pad.r, gy1 = pad.t, gy2 = h - pad.b;
+      const max = Math.max(...data) * 1.1, min = Math.min(...data) * 0.9;
+      const xStep = (gx2 - gx1) / (labels.length - 1);
+
+      // grid
+      ctx.strokeStyle = 'rgba(255,255,255,.06)';
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      for(let i=0;i<5;i++){
+        const y = gy1 + (gy2-gy1) * (i/4);
+        ctx.moveTo(gx1, y); ctx.lineTo(gx2, y);
+      }
+      ctx.stroke();
+
+      // axes labels
+      ctx.fillStyle = '#9fb5c7';
+      ctx.font = '12px Inter, system-ui';
+      labels.forEach((lab,i)=>{
+        const x = gx1 + i*xStep; const y = gy2 + 16;
+        ctx.textAlign = i===0 ? 'left' : (i===labels.length-1 ? 'right' : 'center');
+        ctx.fillText(lab, x, y);
+      });
+
+      // line path
+      const pts = data.map((v,i)=>{
+        const x = gx1 + i*xStep;
+        const y = gy2 - ( (v-min)/(max-min) ) * (gy2-gy1);
+        return [x,y];
+      });
+
+      // gradient fill under line
+      const grad = ctx.createLinearGradient(0, gy1, 0, gy2);
+      grad.addColorStop(0,'rgba(44,229,246,.35)');
+      grad.addColorStop(1,'rgba(44,229,246,.02)');
+
+      ctx.beginPath();
+      ctx.moveTo(pts[0][0], pts[0][1]);
+      for(let i=1;i<pts.length;i++){
+        ctx.lineTo(pts[i][0], pts[i][1]);
+      }
+      ctx.lineTo(pts[pts.length-1][0], gy2);
+      ctx.lineTo(pts[0][0], gy2);
+      ctx.closePath();
+      ctx.fillStyle = grad;
+      ctx.fill();
+
+      // stroke line
+      ctx.beginPath();
+      ctx.moveTo(pts[0][0], pts[0][1]);
+      for(let i=1;i<pts.length;i++) ctx.lineTo(pts[i][0], pts[i][1]);
+      ctx.lineWidth = 2.5; ctx.strokeStyle = '#2ce5f6';
+      ctx.stroke();
+
+      // points
+      ctx.fillStyle = '#0d1726';
+      ctx.strokeStyle = '#2ce5f6';
+      pts.forEach(([x,y])=>{
+        ctx.beginPath(); ctx.arc(x,y,3,0,Math.PI*2); ctx.fill(); ctx.stroke();
+      });
+    }
+
+    function drawDonut(canvas, values, colors){
+      const ctx = setupCanvas(canvas);
+      const w = canvas.clientWidth, h = canvas.clientHeight;
+      ctx.clearRect(0,0,w,h);
+      const cx=w/2, cy=h/2, r=Math.min(w,h)/2 - 6, inner=r*0.62;
+
+      const total = values.reduce((a,b)=>a+b,0);
+      let start = -Math.PI/2;
+      values.forEach((v,i)=>{
+        const ang = (v/total)*Math.PI*2;
+        ctx.beginPath();
+        ctx.moveTo(cx,cy);
+        ctx.arc(cx,cy,r,start,start+ang);
+        ctx.closePath();
+        ctx.fillStyle = colors[i];
+        ctx.fill();
+        start += ang;
+      });
+      // hole
+      ctx.globalCompositeOperation = 'destination-out';
+      ctx.beginPath(); ctx.arc(cx,cy,inner,0,Math.PI*2); ctx.fill();
+      ctx.globalCompositeOperation = 'source-over';
+    }
+
+    // Data
+    const labels = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug'];
+    const data = [140,118,150,145,170,160,185,195];
+
+    function renderAll(){
+      drawLineChart(document.getElementById('lineChart'), labels, data);
+      drawDonut(document.getElementById('donutChart'), [45,25,30], ['#2ce5f6','#7866ff','#6cc1ff']);
+    }
+    window.addEventListener('resize', ()=>{ clearTimeout(window.__r); window.__r=setTimeout(renderAll, 120); });
+    renderAll();
+
+    // dynamic nicety
+    const updated = document.getElementById('updatedAgo');
+    const hrs = 2 + Math.floor(Math.random()*3); // 2–4h
+    updated.textContent = `Updated ${hrs}h ago`;
+  </script>
+</body>
+</html>

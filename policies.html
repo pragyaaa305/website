@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Policy Explorer</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="header">
+    <h1>Policy Explorer</h1>
+    <div class="header-actions">
+      <button class="compare-btn">⚖ Compare Plans</button>
+      <button class="verified-btn">✔ Verified</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Policy Grid -->
+    <section class="policy-grid">
+      <div class="policy-card" data-name="SecureHealth Plus" data-premium="₹3,499 / yr" data-coverage="₹50 Lakh" data-benefits="Cashless hospital network, Critical illness cover, Health checkups">
+        <h2>SecureHealth Plus</h2>
+        <p class="insurer">Aegis Insurance</p>
+        <p class="premium">Premium: ₹3,499 / yr</p>
+        <p class="coverage">Coverage: ₹50 Lakh</p>
+        <ul>
+          <li>Cashless hospital network</li>
+          <li>Critical illness cover</li>
+          <li>Health checkups</li>
+        </ul>
+        <div class="card-actions">
+          <button class="compare">Compare</button>
+          <button class="buy">Buy</button>
+        </div>
+      </div>
+
+      <div class="policy-card" data-name="FamilyCare Comprehensive" data-premium="₹5,199 / yr" data-coverage="₹75 Lakh" data-benefits="Family floater, Maternity cover (2 yrs wait), Dental add-on">
+        <h2>FamilyCare Comprehensive</h2>
+        <p class="insurer">NexGen Insurance</p>
+        <p class="premium">Premium: ₹5,199 / yr</p>
+        <p class="coverage">Coverage: ₹75 Lakh</p>
+        <ul>
+          <li>Family floater</li>
+          <li>Maternity cover (2 yrs wait)</li>
+          <li>Dental add-on</li>
+        </ul>
+        <div class="card-actions">
+          <button class="compare">Compare</button>
+          <button class="buy">Buy</button>
+        </div>
+      </div>
+
+      <div class="policy-card" data-name="SeniorShield" data-premium="₹4,199 / yr" data-coverage="₹25 Lakh" data-benefits="Senior health boosters, No claim bonus, Home assistance">
+        <h2>SeniorShield</h2>
+        <p class="insurer">Harbor Life</p>
+        <p class="premium">Premium: ₹4,199 / yr</p>
+        <p class="coverage">Coverage: ₹25 Lakh</p>
+        <ul>
+          <li>Senior health boosters</li>
+          <li>No claim bonus</li>
+          <li>Home assistance</li>
+        </ul>
+        <div class="card-actions">
+          <button class="compare">Compare</button>
+          <button class="buy">Buy</button>
+        </div>
+      </div>
+
+      <div class="policy-card" data-name="YoungGuard Essential" data-premium="₹999 / yr" data-coverage="₹10 Lakh" data-benefits="Low premium, Out-patient cover add-on, Wellness rewards">
+        <h2>YoungGuard Essential</h2>
+        <p class="insurer">Verve Insurance</p>
+        <p class="premium">Premium: ₹999 / yr</p>
+        <p class="coverage">Coverage: ₹10 Lakh</p>
+        <ul>
+          <li>Low premium</li>
+          <li>Out-patient cover add-on</li>
+          <li>Wellness rewards</li>
+        </ul>
+        <div class="card-actions">
+          <button class="compare">Compare</button>
+          <button class="buy">Buy</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Policy Details -->
+    <aside class="policy-details">
+      <h2 id="detail-name">Select a Policy</h2>
+      <p id="detail-premium"></p>
+      <p id="detail-coverage"></p>
+      <h3>Key Benefits</h3>
+      <ul id="detail-benefits"></ul>
+      <button class="buy-policy">➡ Buy Policy <span class="kyc">KYC Secure</span></button>
+      <div class="trust-box">
+        <h4>Trust & Safety</h4>
+        <p>Blockchain verification logs & fraud detection available for enterprise.</p>
+      </div>
+    </aside>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
